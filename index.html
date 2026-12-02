@@ -359,6 +359,56 @@
   .oe-go { font: 500 0.7rem/1 var(--font-caps); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
   @media (max-width: 560px) { .org-events a, .org-events span.row { grid-template-columns: 1fr; gap: 4px; } }
 
+  /* Christmas countdown and advent calendar (hidden outside the festive season) */
+  .festive { margin-top: 56px; text-align: center; }
+  .festive[hidden] { display: none; }
+  .festive h2, .advent h2 {
+    display: flex; align-items: center; gap: 18px; justify-content: center; padding-left: 0.3em;
+    font: 500 0.92rem/1 var(--font-caps); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin: 0;
+  }
+  .festive h2::before, .festive h2::after, .advent h2::before, .advent h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .clocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; margin-top: 22px; }
+  .clockcard { position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 26px 18px 24px; }
+  .clockcard::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--line); pointer-events: none; }
+  .clockcard h3 { font: 600 1.6rem/1.15 var(--font-display); margin: 0; }
+  .clockcard .when { display: block; margin-top: 6px; font: 500 0.74rem/1.4 var(--font-caps); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+  .units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; border-top: 1px solid var(--line); }
+  .units div { padding: 14px 4px 0; border-right: 1px solid var(--line); }
+  .units div:last-child { border-right: 0; }
+  .units b { display: block; font: 500 clamp(2.2rem, 7vw, 3rem)/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+  .units span { display: block; margin-top: 6px; font: 500 0.66rem/1 var(--font-caps); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); padding-left: 0.22em; }
+  .clockcard .done { margin: 18px 0 0; font: italic 500 1.35rem/1.4 var(--font-display); color: var(--ink); }
+
+  .advent { margin-top: 48px; }
+  .advent-intro { margin: 14px auto 0; max-width: 46ch; color: var(--muted); text-wrap: balance; }
+  .doors { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: start; gap: 10px; margin-top: 22px; }
+  .door {
+    position: relative; aspect-ratio: 1; padding: 6px; cursor: pointer; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--gold-soft); font: inherit;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: transform .25s, border-color .25s, background .25s;
+  }
+  .door::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--line); pointer-events: none; }
+  .door .n { font: 500 clamp(1.6rem, 4.6vw, 2.4rem)/1 var(--font-display); font-variant-numeric: lining-nums; }
+  .door .t { display: block; margin-top: 6px; font: 500 0.62rem/1.3 var(--font-caps); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .door:hover:not(.locked) { transform: translateY(-2px); border-color: var(--gold); }
+  .door:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+  .door.is-today { border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--glow), 0 10px 24px -14px rgba(176, 19, 45, .55); }
+  .door.locked { cursor: default; opacity: .5; }
+  .door.open { background: var(--tint); }
+  .door.open .n { color: var(--gold); font-size: clamp(1.1rem, 3vw, 1.5rem); }
+  .advent-modal { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(12, 30, 24, .72); }
+  .advent-modal[hidden] { display: none; }
+  .advent-card { position: relative; width: min(460px, 100%); background: var(--surface); border: 1px solid var(--gold-soft); border-top: 3px solid var(--gold); padding: 34px 28px 28px; text-align: center; }
+  .advent-card::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--line); pointer-events: none; }
+  .advent-card .eyebrow { margin-bottom: 14px; }
+  .advent-card h3 { font: 500 2rem/1.1 var(--font-display); margin: 0; text-wrap: balance; }
+  .advent-card p { margin: 14px 0 22px; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
+  .advent-card .cta { background: none; cursor: pointer; position: relative; }
+  .advent-card a.cta { margin-right: 10px; }
+  @media (max-width: 640px) { .doors { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .door .t { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .door { transition: none; } .door:hover:not(.locked) { transform: none; } }
+
   .empty { text-align: center; margin-top: 44px; padding: 48px 20px; border: 1px solid var(--line); }
   .empty p { margin: 0 0 20px; font: italic 500 1.5rem/1.3 var(--font-display); color: var(--muted); }
 </style>
@@ -377,6 +427,37 @@
     <span class="today" id="today"></span>
     <nav class="page-links" id="page-links" aria-label="More pages"></nav>
   </header>
+
+  <section class="festive" id="festive" aria-labelledby="festive-title" hidden>
+    <h2 id="festive-title">Counting down</h2>
+    <div class="clocks">
+      <div class="clockcard" id="clock-celebrations">
+        <h3>Christmas Celebrations</h3>
+        <span class="when">Wednesday 16 December · Ballroom</span>
+        <div class="units"><div><b data-u="d">–</b><span>Days</span></div><div><b data-u="h">–</b><span>Hours</span></div><div><b data-u="m">–</b><span>Minutes</span></div></div>
+      </div>
+      <div class="clockcard" id="clock-christmas">
+        <h3>Christmas Day</h3>
+        <span class="when">Friday 25 December</span>
+        <div class="units"><div><b data-u="d">–</b><span>Days</span></div><div><b data-u="h">–</b><span>Hours</span></div><div><b data-u="m">–</b><span>Minutes</span></div></div>
+      </div>
+    </div>
+
+    <div class="advent" id="advent">
+      <h2>Advent calendar</h2>
+      <p class="advent-intro">A little door for every day of December. Each one opens on its day, so come back tomorrow for the next.</p>
+      <div class="doors" id="doors"></div>
+    </div>
+  </section>
+
+  <div class="advent-modal" id="advent-modal" role="dialog" aria-modal="true" aria-labelledby="am-title" hidden>
+    <div class="advent-card">
+      <p class="eyebrow" id="am-day"></p>
+      <h3 id="am-title"></h3>
+      <p id="am-text"></p>
+      <div id="am-actions"></div>
+    </div>
+  </div>
 
   <nav class="filters" aria-label="Filter events by date">
     <button class="tab" type="button" id="f-upcoming" data-range="upcoming" aria-pressed="true">Upcoming</button>
@@ -764,6 +845,117 @@
 
   render();
   route();
+})();
+</script>
+<script>
+/* CHRISTMAS COUNTDOWN AND ADVENT CALENDAR
+   Shown on the main page from 1 November to 25 December, then hidden until next year.
+   To change a door, edit its line in DOORS below: [title, message, optional link, optional button words]. */
+(function () {
+  var DOORS = [
+    ["Welcome to December", "The festive season is officially here. Take a moment today to share a smile with someone from a different department.", "", ""],
+    ["Pause for a moment", "Before the rush of the season, take five minutes for a warm drink and a deep breath. Pure Presence starts with looking after yourself.", "", ""],
+    ["A little history", "Christmas crackers began in London in the 1840s, thanks to a confectioner named Tom Smith. A very British tradition, born just down the road.", "", ""],
+    ["Say thank you", "Think of a colleague who has helped you this year, and tell them. A small thank you can make someone's whole day.", "", ""],
+    ["Nominations are open", "Who has gone above and beyond this quarter? Nominate the Colleague and Leader of the Quarter before Monday 7 December at 12:00 PM.", "#q4-colleague-leader-nominations", "Nominate now"],
+    ["Festive playlist", "What's the one Christmas song you can't help singing along to? Ask the person next to you today and compare notes.", "", ""],
+    ["Last call for nominations", "Nominations for the Colleague and Leader of the Quarter close today at 12:00 PM. There is still time to recognise someone brilliant.", "#q4-colleague-leader-nominations", "Nominate now"],
+    ["A little history", "Prince Albert helped make the decorated Christmas tree fashionable in Britain in the 1840s. Royal approval has been a trendsetter ever since.", "", ""],
+    ["Be One Team", "Lend a hand somewhere unexpected today. The season runs smoothly because we look after one another.", "", ""],
+    ["Wrap up warm", "London evenings are getting chilly. Treat yourself to a cosy evening in, with no plans and no alarms.", "", ""],
+    ["Share a tradition", "Every family celebrates a little differently. Ask a colleague how Christmas is celebrated where they're from.", "", ""],
+    ["Weekend glow", "Take a slow walk past the festive lights this weekend, and enjoy the city at its most sparkling.", "", ""],
+    ["Something sweet", "Mince pie, gingerbread or panettone? Treat yourself to your favourite festive bite today.", "", ""],
+    ["A little history", "The first commercial Christmas card was sent in Britain in 1843, commissioned by Sir Henry Cole. Is there anyone you'd like to send one to this year?", "", ""],
+    ["One sleep to go", "Our Christmas Celebrations are tomorrow, in the Ballroom. Christmas Lunch, our Quarterly Celebration and Christmas Dinner await.", "#christmas-celebrations", "See the details"],
+    ["Celebration day", "Today we come together in the Ballroom to mark the end of a remarkable year. Christmas Lunch from 12:00, Quarterly Celebration at 15:30, and Christmas Dinner from 17:00.", "#christmas-celebrations", "See the details"],
+    ["Reflect and be proud", "Think of one thing you achieved this year that you're quietly proud of. You've earned that moment.", "", ""],
+    ["Kindness counts", "Hold a door, offer a coffee, ask someone how they're really doing. Small gestures make the season shine.", "", ""],
+    ["Children's Christmas Party", "Today is our Children's Christmas Party for colleagues' children aged 0 to 12. Santa's elves have been very busy.", "#children-s-christmas-party", "See the details"],
+    ["Slow Sunday", "Put your feet up today. A good film, a warm blanket and absolutely no rushing.", "", ""],
+    ["The shortest day", "We're around the winter solstice. From here, the days begin to grow longer again.", "", ""],
+    ["Festive cheer", "Wear something festive today: a jumper, a pin or simply your brightest smile.", "", ""],
+    ["Almost there", "Two days to go. Whether you're working over Christmas or heading home, thank you for everything you've given this year.", "", ""],
+    ["Christmas Eve", "Wishing you a peaceful, magical Christmas Eve, wherever you're spending it. Buon Natale from all of us."]
+  ];
+
+  var festive = document.getElementById("festive");
+  if (!festive) return;
+  var now = new Date(), y = now.getFullYear();
+  var showFrom = new Date(y, 10, 1), hideFrom = new Date(y, 11, 26);
+  if (now < showFrom || now >= hideFrom) return;
+  festive.hidden = false;
+
+  var TARGETS = [
+    { el: document.getElementById("clock-celebrations"), at: new Date(2026, 11, 16, 12, 0), until: new Date(2026, 11, 16, 19, 0),
+      during: "The celebrations are happening now in the Ballroom. Come and join us!" },
+    { el: document.getElementById("clock-christmas"), at: new Date(y, 11, 25), until: new Date(y, 11, 26),
+      during: "Merry Christmas from all of us at Bvlgari Hotel London." }
+  ];
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function tick() {
+    var t = new Date();
+    TARGETS.forEach(function (c) {
+      if (!c.el) return;
+      if (t >= c.until || c.at.getFullYear() !== y) { c.el.hidden = true; return; }
+      if (t >= c.at) { c.el.querySelector(".units").outerHTML = '<p class="done">' + c.during + '</p>'; c.el.classList.add("live"); return; }
+      if (c.el.classList.contains("live")) return;
+      var s = Math.floor((c.at - t) / 60000);
+      c.el.querySelector('[data-u="d"]').textContent = Math.floor(s / 1440);
+      c.el.querySelector('[data-u="h"]').textContent = pad(Math.floor(s % 1440 / 60));
+      c.el.querySelector('[data-u="m"]').textContent = pad(s % 60);
+    });
+  }
+  tick(); setInterval(tick, 20000);
+
+  // Advent doors: each opens on its day; opened doors are remembered on this device
+  var KEY = "colleague-advent-" + y, opened = [];
+  try { opened = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (err) { opened = []; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (err) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+  var doorsEl = document.getElementById("doors");
+  function dayToday() { var t = new Date(); return t.getMonth() === 11 ? t.getDate() : 0; }
+  function renderDoors() {
+    var today = dayToday();
+    doorsEl.innerHTML = DOORS.map(function (d, i) {
+      var n = i + 1, ok = n <= today, isOpen = ok && opened.indexOf(n) > -1;
+      var cls = "door" + (ok ? "" : " locked") + (isOpen ? " open" : "") + (n === today && !isOpen ? " is-today" : "");
+      var label = "Day " + n + (ok ? (isOpen ? ": " + d[0] : ", ready to open") : ", opens on " + n + " December");
+      return '<button type="button" class="' + cls + '" data-n="' + n + '" aria-label="' + esc(label) + '">' +
+        '<span class="n">' + n + '</span>' + (isOpen ? '<span class="t">' + esc(d[0]) + '</span>' : (n === today ? '<span class="t">Open me</span>' : '')) + '</button>';
+    }).join("");
+  }
+  renderDoors();
+
+  var modal = document.getElementById("advent-modal"), lastDoor = null;
+  function closeModal() { modal.hidden = true; if (lastDoor) { var b = doorsEl.querySelector('[data-n="' + lastDoor + '"]'); if (b) b.focus(); } }
+  doorsEl.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".door"); if (!b) return;
+    var n = +b.dataset.n, d = DOORS[n - 1], ok = n <= dayToday();
+    lastDoor = n;
+    document.getElementById("am-day").textContent = n + " December";
+    var actions = "";
+    if (ok) {
+      if (opened.indexOf(n) < 0) { opened.push(n); save(); }
+      document.getElementById("am-title").textContent = d[0];
+      document.getElementById("am-text").textContent = d[1];
+      if (d[2]) actions += '<a class="cta" href="' + esc(d[2]) + '">' + esc(d[3] || "Find out more") + ' <span class="arrow" aria-hidden="true">→</span></a>';
+    } else {
+      document.getElementById("am-title").textContent = "Not quite yet";
+      document.getElementById("am-text").textContent = "This door opens on " + n + " December. Good things come to those who wait.";
+    }
+    actions += '<button type="button" class="cta" id="am-close">Close</button>';
+    document.getElementById("am-actions").innerHTML = actions;
+    document.getElementById("am-close").onclick = closeModal;
+    var link = document.querySelector("#am-actions a"); if (link) link.onclick = function () { modal.hidden = true; };
+    modal.hidden = false;
+    document.getElementById("am-close").focus();
+    renderDoors();
+  });
+  modal.addEventListener("click", function (ev) { if (ev.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !modal.hidden) closeModal(); });
+  // Opening the page just after midnight? Refresh the doors once the day changes
+  setInterval(renderDoors, 60000);
 })();
 </script>
 <script>

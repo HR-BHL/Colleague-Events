@@ -228,19 +228,48 @@ const EVENTS = [
     buttonLink: "https://forms.cloud.microsoft/e/Q04zPcTSKp"
   },
   {
-    name: "Christmas Celebrations",
-    date: "2026-12-01",
-    endDate: "2026-12-31",
-    dateText: "Coming soon",
+    name: "Q4 Colleague & Leader Nominations",
+    date: "2026-11-30",
+    endDate: "2026-12-07",
+    dateText: "",
     repeat: "",
-    time: "",
+    time: "Closes 12:00 PM",
     location: "",
     organiser: "",
-    teaser: "Our Christmas celebrations are coming this December. Watch this space!",
+    teaser: "Recognise the colleagues and leaders who have gone above and beyond this quarter. Nominations close on Monday 7 December at 12:00 PM.",
     link: "",
-    details: [],
-    highlight: "",
-    buttonText: "",
-    buttonLink: ""
+    details: [
+      "Our final Quarterly Celebration of 2026 takes place on Wednesday 16 December, between our Christmas Lunch and Christmas Dinner, and is a wonderful opportunity to recognise the colleagues and leaders who have made a difference this quarter.",
+      "We warmly invite you to nominate those who have gone above and beyond through their hard work, dedication and commitment.",
+      "Posters with QR codes are also displayed in the lifts and the heart of house areas for easy access."
+    ],
+    highlight: "Nomination deadline: Monday 7 December 2026 at 12:00 PM.",
+    buttonText: "Nominate a colleague or leader",
+    buttonLink: "https://www.surveymonkey.com/r/P968VJG"
+  },
+  {
+    name: "Christmas Celebrations",
+    date: "2026-12-16",
+    endDate: "",
+    dateText: "",
+    repeat: "",
+    time: "12:00 PM to 7:00 PM",
+    location: "Ballroom",
+    organiser: "",
+    teaser: "Christmas Lunch, our final Quarterly Celebration of the year and Christmas Dinner, all in the Ballroom.",
+    link: "",
+    details: [
+      "As the year draws to a close, we are delighted to share the celebrations planned for December, a wonderful opportunity to come together and mark the end of a remarkable year.",
+      "• Christmas Lunch | 12:00 to 15:00",
+      "• Quarterly Celebration | 15:30 to 16:30",
+      "• Christmas Dinner | 17:00 to 19:00",
+      "Our final Quarterly Celebration of 2026 takes place between our Christmas Lunch and Dinner, and is a wonderful opportunity to recognise the colleagues and leaders who have made a difference this quarter.",
+      "We warmly invite you to nominate those who have gone above and beyond through their hard work, dedication and commitment. Nominations close on Monday 7 December at 12:00 PM, and posters with QR codes are displayed in the lifts and the heart of house areas for easy access.",
+      "We look forward to celebrating with you all in December."
+    ],
+    highlight: "Colleague & Leader of the Quarter nominations close on Monday 7 December 2026 at 12:00 PM.",
+    buttonText: "Nominate a colleague or leader",
+    buttonLink: "https://www.surveymonkey.com/r/P968VJG",
+    image: "christmas-celebrations.jpg"
   },
 ];
