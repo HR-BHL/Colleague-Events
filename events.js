@@ -34,6 +34,8 @@
   highlight   Optional. One sentence shown in a gold frame on the event page, e.g. a special treat or a deadline.
   buttonText  Optional. The words on an extra button on the event page, e.g. "Nominate a colleague".
   buttonLink  Optional. Where that extra button goes.
+  button2Text Optional. The words on a second button, shown at the bottom of the event page.
+  button2Link Optional. Where that second button goes.
   photos      Optional. Photos for the event's own page, e.g. ["q3-01.jpg", "q3-02.jpg"].
               Upload the photos to GitHub next to index.html first. The first photo is shown large. Leave as [] for none.
   photosTitle Optional. A heading above the photos, e.g. "Moments from our Q2 celebration".
@@ -212,20 +214,31 @@ const EVENTS = [
     endDate: "",
     dateText: "",
     repeat: "",
-    time: "",
-    location: "",
+    time: "2:00 PM",
+    location: "Screening Room (B2 Level)",
     organiser: "",
-    teaser: "Save the date for our annual Children's Christmas Party, for colleagues' children aged 0 to 12.",
+    teaser: "A festive afternoon at the movies for colleagues' children aged 0 to 12, and the little ones choose the film!",
     link: "",
     details: [
-      "We are delighted to announce our annual Children's Christmas Party, taking place on Saturday 19 December for colleagues' children aged 0 to 12.",
-      "Further details will follow shortly, so please save the date.",
-      "To help us bring a little extra Christmas magic, please complete the Christmas Wish List for each of your children by Sunday 22 November.",
-      "The party is open to colleagues' own children only. If you have any questions, please contact the People & Culture Team."
+      "Our annual Children's Christmas Party is nearly here, and we're busy getting everything ready for a fun festive afternoon on Saturday 19 December at 2:00 PM in the Screening Room (B2 Level).",
+      "Once again, the little ones get to choose the film we watch together. Ask your child to pick their favourite from the three below.",
+      "Please complete the party form to let us know if you're coming, how many children will be joining and which adults will be with them, and to cast your child's vote. If you're unable to attend, please still let us know using the party form.",
+      "All children of Bvlgari colleagues aged 0 to 12 will receive a Christmas gift, whether or not they are attending, so we'd be grateful if everyone could also complete the Christmas Wish List.",
+      "The party is open to colleagues' own children only. If you have any questions, please contact the People & Culture Team.",
+      "We can't wait to celebrate with all the little ones and their grown-ups!"
     ],
-    highlight: "Save the date: Saturday 19 December 2026. Wish lists close on Sunday 22 November.",
-    buttonText: "Fill in the wish list",
-    buttonLink: "https://forms.cloud.microsoft/e/Q04zPcTSKp"
+    highlight: "Please complete the party form and the Christmas Wish List by Sunday 29 November, so we can plan the snacks, seating and a few festive surprises.",
+    buttonText: "Party form: RSVP & vote",
+    buttonLink: "https://forms.cloud.microsoft/e/R3zvqbieMM",
+    button2Text: "Fill in the wish list",
+    button2Link: "https://forms.cloud.microsoft/e/Q04zPcTSKp",
+    filmsTitle: "Pick the movie",
+    filmsIntro: "Which festive favourite will it be? These three are up for the vote.",
+    films: [
+      { title: "The Grinch", rating: "", blurb: "", poster: "" },
+      { title: "Arthur Christmas", rating: "", blurb: "", poster: "" },
+      { title: "Klaus", rating: "", blurb: "", poster: "" }
+    ]
   },
   {
     name: "Christmas Celebrations",
