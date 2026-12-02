@@ -41,7 +41,10 @@
   photosTitle Optional. A heading above the photos, e.g. "Moments from our Q2 celebration".
   image       Optional. One picture shown at the top of the event page, e.g. "halloween-movie-night.png".
               Upload it to GitHub next to index.html first.
-  theme       Optional. Changes the event page's colours. Write "halloween" for pumpkin and plum tones.
+  theme       Optional. Changes the event page's look. Write "halloween" for pumpkin and plum tones,
+              or "kids" for a bright Christmas cinema look for children's events.
+  eyebrow     Optional. The small line above the title on the event page, e.g. "Now showing".
+              Leave it out to show "Colleague Events".
   films       Optional. A list of films shown as posters, e.g. for a movie vote:
               { title: "Hocus Pocus", rating: "PG", blurb: "Witchy fun.", poster: "film-hocus-pocus.jpg" },
   filmsTitle  Optional. The heading above the films.
@@ -206,7 +209,9 @@ const EVENTS = [
     ],
     highlight: "Please submit your child's wish list by Sunday 22 November 2026.",
     buttonText: "Fill in the wish list",
-    buttonLink: "https://forms.cloud.microsoft/e/Q04zPcTSKp"
+    buttonLink: "https://forms.cloud.microsoft/e/Q04zPcTSKp",
+    theme: "kids",
+    eyebrow: "Psst… Santa needs your help"
   },
   {
     name: "Children's Christmas Party",
@@ -217,27 +222,29 @@ const EVENTS = [
     time: "2:00 PM",
     location: "Screening Room (B2 Level)",
     organiser: "",
-    teaser: "A festive afternoon at the movies for colleagues' children aged 0 to 12, and the little ones choose the film!",
+    teaser: "Lights down, Christmas on! A festive film afternoon for colleagues' children aged 0 to 12, and the kids get to pick the film.",
     link: "",
     details: [
-      "Our annual Children's Christmas Party is nearly here, and we're busy getting everything ready for a fun festive afternoon on Saturday 19 December at 2:00 PM in the Screening Room (B2 Level).",
-      "Once again, the little ones get to choose the film we watch together. Ask your child to pick their favourite from the three below.",
-      "Please complete the party form to let us know if you're coming, how many children will be joining and which adults will be with them, and to cast your child's vote. If you're unable to attend, please still let us know using the party form.",
-      "All children of Bvlgari colleagues aged 0 to 12 will receive a Christmas gift, whether or not they are attending, so we'd be grateful if everyone could also complete the Christmas Wish List.",
-      "The party is open to colleagues' own children only. If you have any questions, please contact the People & Culture Team.",
-      "We can't wait to celebrate with all the little ones and their grown-ups!"
+      "Calling all little elves! Our Children's Christmas Party is nearly here, and on Saturday 19 December at 2:00 PM the Screening Room (B2 Level) becomes a cosy Christmas cinema, just for them.",
+      "And here's the best bit: the children choose the film! Ask your little one to pick their favourite from the three below. Will it be the Grinch, Arthur or Klaus?",
+      "Coming along? Fill in the party form to tell us how many children are joining, which grown-ups are coming with them, and your child's film vote. Can't make it this time? Please still fill in the form so we know.",
+      "Nobody misses out on a present: every child of a Bvlgari colleague aged 0 to 12 receives a Christmas gift, whether or not they come to the party. So please make sure their wish list reaches Santa's elves too!",
+      "The party is for colleagues' own children. Any questions? The People & Culture team is always happy to help.",
+      "We can't wait to see all the little ones (and their grown-ups) there!"
     ],
-    highlight: "Please complete the party form and the Christmas Wish List by Sunday 29 November, so we can plan the snacks, seating and a few festive surprises.",
-    buttonText: "Party form: RSVP & vote",
+    highlight: "Elf deadline: party forms and wish lists by Sunday 29 November, so the elves can plan the snacks, the seats and a few festive surprises.",
+    buttonText: "RSVP & pick the film",
     buttonLink: "https://forms.cloud.microsoft/e/R3zvqbieMM",
-    button2Text: "Fill in the wish list",
+    button2Text: "Send the wish list",
     button2Link: "https://forms.cloud.microsoft/e/Q04zPcTSKp",
+    theme: "kids",
+    eyebrow: "Now showing",
     filmsTitle: "Pick the movie",
-    filmsIntro: "Which festive favourite will it be? These three are up for the vote.",
+    filmsIntro: "Three festive favourites are up for the vote. Which one gets your child's ticket?",
     films: [
-      { title: "The Grinch", rating: "", blurb: "", poster: "" },
-      { title: "Arthur Christmas", rating: "", blurb: "", poster: "" },
-      { title: "Klaus", rating: "", blurb: "", poster: "" }
+      { title: "The Grinch", rating: "", blurb: "Can a grumpy green grouch learn to love Christmas?", poster: "" },
+      { title: "Arthur Christmas", rating: "", blurb: "Santa's youngest son on a mission to deliver one last present.", poster: "" },
+      { title: "Klaus", rating: "", blurb: "A postman, a toymaker and the very first letters to Santa.", poster: "" }
     ]
   },
   {
